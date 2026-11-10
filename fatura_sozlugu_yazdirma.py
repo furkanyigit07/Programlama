@@ -1,4 +1,4 @@
-fatura={
+faturalar={
     "Doğalgaz": 
     {
     "abone_no": 123,
@@ -20,7 +20,7 @@ fatura={
     "tutar": 100
     }      
 }
-for i in fatura:
-    print(f"{i} faturası tutarı: {fatura[i]['tutar']}")
+for fatura_turu in faturalar:
+    print(f"{fatura_turu} faturası tutarı: {faturalar[fatura_turu]['tutar']}")
 
 #kullanıcıya kaç sayı girmesini sor sayılar adında bir tane dizi kullanıcıdının girdiği sayıları bu dizide tutularak yazdırılacak
