@@ -1,3 +1,5 @@
+from sinif_verileri import siniflar
+
 bilgisayar_lab=0
 normal_lab=0
 for sinif in siniflar:

@@ -1,10 +1,9 @@
 from sinif_verileri import siniflar
-while True:
-    kullanici_kod = input("kodunuzu giriniz")
-    for sinif in siniflar:
-        if kullanici_kod == sinif["kod"]:
-            print(sinif["ad"])
-            break
-    else:
-        print("kod bulunamadı")
+
+kod = input("Sınıf kodunu giriniz: ").strip().upper()
+for sinif in siniflar:
+    if kod == sinif["kod"]:
+        print(f"Sınıf Adı: {sinif['ad']}, Türü: {sinif['tur']}")
         break
+else:
+    print("Sınıf kodu bulunamadı.")

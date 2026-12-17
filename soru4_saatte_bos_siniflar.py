@@ -1,7 +1,10 @@
-while True:
-    kullanici_saat = input("saatinizi giriniz ")
-    for sinif in siniflar:
-        if kullanici_saat in sinif["saatler"] and sinif["saatler"][kullanici_saat] == "boş":
-            print(f"{sinif['ad']} sınıfı {kullanici_saat} saatinde boş")
-    else:
-        print("Girilen saat için boş sınıf bulunamadı")
+from sinif_verileri import siniflar
+
+saat = input("Saatinizi giriniz (09:00–17:00): ").strip()
+bulundu = False
+for sinif in siniflar:
+    if sinif["saatler"].get(saat) == "boş":
+        print(f"{sinif['kod']} - {sinif['ad']} sınıfı {saat} saatinde boş")
+        bulundu = True
+if not bulundu:
+    print("Girilen saat için boş sınıf bulunamadı.")
