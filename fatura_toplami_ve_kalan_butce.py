@@ -1,16 +1,4 @@
-from decimal import Decimal, InvalidOperation
-
-
-def tutar_al(mesaj):
-    while True:
-        try:
-            tutar = Decimal(input(mesaj).strip().replace(",", "."))
-            if tutar.is_finite() and tutar >= 0:
-                return tutar
-        except InvalidOperation:
-            pass
-        print("Lütfen sıfır veya pozitif bir tutar giriniz.")
-
+from girdi_araclari import tutar_al
 
 faturalar = []
 butce = tutar_al("Şu anki bütçenizi giriniz: ")

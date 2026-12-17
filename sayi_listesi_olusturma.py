@@ -1,7 +1,9 @@
-#kullanıcıya kaç sayı girmesini sor sayılar adında bir tane dizi kullanıcıdının girdiği sayıları bu dizide tutularak yazdırılacak
+from girdi_araclari import tam_sayi_al
+
 sayilar = []
-sayi_adedi = int(input("Kaç sayı gireceksiniz? "))
+sayi_adedi = tam_sayi_al("Kaç sayı gireceksiniz? ", en_az=0)
 for i in range(sayi_adedi):
-    sayi = int(input(f"{i+1}. sayıyı giriniz: "))
+    sayi = tam_sayi_al(f"{i + 1}. sayıyı giriniz: ")
     sayilar.append(sayi)
+
 print("Girilen sayılar:", sayilar)

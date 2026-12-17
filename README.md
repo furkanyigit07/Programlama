@@ -1,32 +1,32 @@
 # Programlama
 
-Python öğrenirken yazdığım küçük konsol uygulamaları ve algoritma alıştırmaları.
+Python öğrenirken geliştirilen konsol uygulamaları ve algoritma alıştırmaları.
 
 ## İçerik
 
-| Konu | Örnek dosya |
+| Konu | Örnek |
 | --- | --- |
-| Döngüler ve sayı işlemleri | `aralikli_sayi_yazdirma.py`, `sayi_tahmin_oyunu.py` |
-| Liste ve sözlükler | `isim_ekleme_arama.py`, `sinav_bilgisi_listesi_olusturma.py` |
-| Fatura ve bütçe | `fatura_toplami_ve_kalan_butce.py` |
-| Ürün listeleme ve sepet | `urun_listeleme_menusu.py`, `urun_sepeti.py` |
-| Sınıf ve saat sorguları | `soru1_sinif_bilgisi_arama.py`–`soru5_saatte_dolu_siniflar.py` |
+| Döngüler | [Aralıklı sayı yazdırma](aralikli_sayi_yazdirma.py), [Sayı tahmin oyunu](sayi_tahmin_oyunu.py) |
+| Listeler ve sözlükler | [İsim arama](isim_ekleme_arama.py), [Sınav bilgileri](sinav_bilgisi_listesi_olusturma.py) |
+| Bütçe | [Fatura toplamı](fatura_toplami_ve_kalan_butce.py), [İndirim hesaplama](yuzde_indirim_hesaplama.py) |
+| Ürün işlemleri | [Ürün listeleme](urun_listeleme_menusu.py), [Ürün sepeti](urun_sepeti.py) |
+| Sınıf sorguları | [Kodla arama](sinif_koduna_gore_arama.py), [Boş sınıflar](saatte_bos_siniflar.py), [Vize soruları](vize_calisma_sorulari.md) |
 
 ## Çalıştırma
 
-Python 3 kurulu olması yeterlidir; harici paket gerekmez.
+Python 3 yeterlidir; harici paket gerekmez.
 
 ```bash
 python3 urun_sepeti.py
-python3 soru4_saatte_bos_siniflar.py
+python3 saatte_bos_siniflar.py
 ```
 
-Sınıf örnekleri `sinif_verileri.py`, ürün örnekleri ise `urun_verileri.py` içindeki ortak verileri kullanır.
+Ortak veri dosyaları: `sinif_verileri.py` ve `urun_verileri.py`. Girdi doğrulama yardımcıları `girdi_araclari.py` dosyasındadır.
 
 ## Testler
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s testler -v
 ```
 
-Giriş ve kayıt örnekleri eğitim amaçlıdır. Gerçek kullanıcı bilgileri veya şifreler ile kullanılmamalıdır.
+Kullanıcı ve ödeme örnekleri eğitim amaçlıdır; gerçek şifreler veya hesap bilgileriyle kullanılmamalıdır. Kayıt formu şifreleri saklamaz.

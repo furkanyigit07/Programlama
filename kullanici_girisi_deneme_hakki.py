@@ -1,7 +1,9 @@
+from getpass import getpass
+
 hak = 3
 while hak > 0:
     kullanici_adi = input("kullanıcı adınızı giriniz: ")
-    sifre = input("şifrenizi giriniz: ")
+    sifre = getpass("şifrenizi giriniz: ")
     if kullanici_adi == "test" and sifre == "123456789":
         print("Giriş başarılı")
         break

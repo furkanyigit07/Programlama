@@ -1,20 +1,26 @@
+from girdi_araclari import metin_al
+
 isimler = ["Ahmet", "Mehmet", "Ayşe", "Fatma", "Ali", "Veli", "Zeynep", "Elif", "Murat", "Hüseyin"]
-print("Yapabileceğiniz işlemler: 1. İsim ekleme 2. İsim arama")
-islem_secimi = input("Lütfen yapmak istediğiniz işlemi seçiniz (1 veya 2): ")
-if islem_secimi == "1":
-    eklenecek_isim = input("Lütfen eklemek istediğiniz ismi giriniz: ")
-    if eklenecek_isim not in isimler:
-        isimler.append(eklenecek_isim)
-        print(f"{eklenecek_isim} listeye eklendi.")
+
+print("1. İsim ekleme\n2. İsim arama")
+islem = input("İşlem seçiniz: ").strip()
+if islem in ("1", "2"):
+    isim = metin_al("İsim giriniz: ")
+    bulundu = any(kayit.casefold() == isim.casefold() for kayit in isimler)
+    if islem == "1":
+        if bulundu:
+            cevap = input("Bu isim mevcut. Tekrar eklensin mi? (Evet/Hayır): ").strip().casefold()
+            if cevap != "evet":
+                print("Ekleme iptal edildi.")
+            else:
+                isimler.append(isim)
+                print(f"{isim} listeye tekrar eklendi.")
+        else:
+            isimler.append(isim)
+            print(f"{isim} listeye eklendi.")
+    elif bulundu:
+        print(f"{isim} listede bulundu.")
     else:
-        tekrar_ekleme_cevabi = input(
-            "Bu isim eklenmiştir, tekrar eklemek ister misiniz? (Evet/Hayır): "
-        )
-        if tekrar_ekleme_cevabi.strip().casefold() == "evet":
-            isimler.append(eklenecek_isim)
-elif islem_secimi == "2":
-    aranacak_isim = input("Lütfen aramak istediğiniz ismi giriniz: ")
-    if aranacak_isim in isimler:
-        print(f"{aranacak_isim} listede bulundu.")
-    else:
-        print(f"{aranacak_isim} listede bulunamadı.")
+        print(f"{isim} listede bulunamadı.")
+else:
+    print("Geçersiz işlem.")

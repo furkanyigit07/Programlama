@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 
 def calistir(dosya, *girdiler):
@@ -26,31 +27,31 @@ def calistir(dosya, *girdiler):
 
 class SinifTestleri(unittest.TestCase):
     def test_kod_ve_tur(self):
-        cikti = calistir("soru1_sinif_bilgisi_arama.py", "b101")
+        cikti = calistir("sinif_koduna_gore_arama.py", "b101")
         self.assertIn("Bilgisayar Laboratuvarı 1", cikti)
         self.assertIn("Türü: bilgisayar", cikti)
-        self.assertIn("bulunamadı", calistir("soru1_sinif_bilgisi_arama.py", "X100"))
+        self.assertIn("bulunamadı", calistir("sinif_koduna_gore_arama.py", "X100"))
 
     def test_ture_gore_listeleme(self):
-        cikti = calistir("soru2_ture_gore_sinif_listeleme.py", "normal")
+        cikti = calistir("ture_gore_sinif_listeleme.py", "normal")
         self.assertIn("D101", cikti)
         self.assertIn("D105", cikti)
         self.assertNotIn("B101", cikti)
 
     def test_sinif_sayilari(self):
-        cikti = calistir("soru3_sinif_sayilari.py")
+        cikti = calistir("sinif_turlerinin_sayisi.py")
         self.assertIn("Bilgisayar laboratuvarı sayısı: 5", cikti)
         self.assertIn("Normal derslik sayısı: 5", cikti)
 
     def test_bos_siniflar(self):
-        cikti = calistir("soru4_saatte_bos_siniflar.py", "09:00")
+        cikti = calistir("saatte_bos_siniflar.py", "09:00")
         self.assertIn("B102", cikti)
         self.assertNotIn("B101", cikti)
         self.assertNotIn("bulunamadı", cikti)
-        self.assertIn("bulunamadı", calistir("soru4_saatte_bos_siniflar.py", "22:00"))
+        self.assertIn("bulunamadı", calistir("saatte_bos_siniflar.py", "22:00"))
 
     def test_dolu_siniflar(self):
-        cikti = calistir("soru5_saatte_dolu_siniflar.py", "09:00")
+        cikti = calistir("saatte_dolu_siniflar.py", "09:00")
         self.assertIn("B101", cikti)
         self.assertNotIn("B102", cikti)
         self.assertNotIn("bulunamadı", cikti)
@@ -117,6 +118,31 @@ class GirdiTestleri(unittest.TestCase):
     def test_sifre_tekrari(self):
         cikti = calistir("kullanici_kayit_formu.py", "1", "test", "a", "b", "c", "c", "test@example.com", "000")
         self.assertIn("Şifreler eşleşmiyor", cikti)
+
+
+class EkGirdiTestleri(unittest.TestCase):
+    def test_fatura_gecersiz_tutar(self):
+        cikti = calistir("fatura_odeme_kontrolu.py", "frkn123456", "1234567890", "abc", "1500")
+        self.assertIn("Ödeme tamamlandı", cikti)
+
+    def test_isim_arama_buyuk_kucuk_harf(self):
+        self.assertIn("listede bulundu", calistir("isim_ekleme_arama.py", "2", "ahmet"))
+
+    def test_ogrenci_numarasi(self):
+        cikti = calistir("ogrenci_numaralarinin_ortalamasi.py", "2", "hata", "10", "20")
+        self.assertIn("15.00", cikti)
+
+    def test_sayi_tahmin_oyunu(self):
+        oyun = runpy.run_path(str(ROOT / "sayi_tahmin_oyunu.py"))["oyun"]
+        with patch("builtins.input", side_effect=["101", "50"]):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertTrue(oyun(50, 1))
+
+    def test_indirim_siniri(self):
+        self.assertIn("450.90", calistir("yuzde_indirim_hesaplama.py", "501"))
+
+    def test_sayi_listesi(self):
+        self.assertIn("[-3, 7]", calistir("sayi_listesi_olusturma.py", "-2", "2", "-3", "7"))
 
 
 class UrunTestleri(unittest.TestCase):

@@ -1,16 +1,13 @@
-#kullanıcıdan kaç tane sınav bilgisi gireceğini sor kullanıcının girdiği sayı kadar kullanıcıdan dersin kodu dersin adı sınav tarihi öğrenci sayısı bilgisini al sınaclar diye oluşan dizinin içine sözlük olarak ekliceksin
+from girdi_araclari import metin_al, tam_sayi_al
+
 sinavlar = []
-sinav_sayisi =int(input("kaç tane sınav girecesiniz:"))
-for i in range (sinav_sayisi):
-    ders_kodu = input("ders kodu:")
-    ders_adi = input("ders adı:")
-    sinav_tarihi = input("sınav tarihi:")
-    ogrenci_sayisi = int(input("öğrenci sayısı:"))
+sinav_sayisi = tam_sayi_al("Kaç sınav gireceksiniz? ", en_az=0)
+for _ in range(sinav_sayisi):
     sinav = {
-        "ders_kodu": ders_kodu,
-        "ders_adi": ders_adi,
-        "sınav_tarihi": sinav_tarihi,
-        "ogrenci_sayisi": ogrenci_sayisi,
+        "ders_kodu": metin_al("Ders kodu: "),
+        "ders_adi": metin_al("Ders adı: "),
+        "sınav_tarihi": metin_al("Sınav tarihi: "),
+        "ogrenci_sayisi": tam_sayi_al("Öğrenci sayısı: ", en_az=0),
     }
     sinavlar.append(sinav)
 print("Girilen sınavlar:", sinavlar)

@@ -1,14 +1,19 @@
-fiyat = int(input("Bir sayi giriniz: "))
-indirim_orani = 10
-buyuk_indirim_orani = 20
-yuzde = 100
-if fiyat > 1000:
-    indirimli_fiyat = fiyat - (fiyat * buyuk_indirim_orani / yuzde)
-    print(f"İndirimli fiyat: {indirimli_fiyat}")
-elif fiyat > 500:
-    indirimli_fiyat = fiyat - (fiyat * indirim_orani / yuzde)
-    print(f"İndirimli fiyat: {indirimli_fiyat}")
-else:
-    print("İndirim uygulanamaz")
+from decimal import Decimal
+
+from girdi_araclari import tutar_al
 
 
+def indirimli_fiyat_hesapla(fiyat):
+    if fiyat > 1000:
+        return fiyat * Decimal("0.80")
+    if fiyat > 500:
+        return fiyat * Decimal("0.90")
+    return fiyat
+
+
+if __name__ == "__main__":
+    fiyat = tutar_al("Ürün fiyatını giriniz: ")
+    indirimli_fiyat = indirimli_fiyat_hesapla(fiyat)
+    if indirimli_fiyat == fiyat:
+        print("İndirim uygulanamaz.")
+    print(f"Ödenecek fiyat: {indirimli_fiyat:.2f} TL")
