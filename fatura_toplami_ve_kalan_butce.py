@@ -1,17 +1,24 @@
-#bir dizi başlangıcta boş olacak faturalar olucak su elektirik doğalgaz internet faturalartı kullanıcıya şuanki bütcesini sor faturaların hepsi bir sözlük içinde tutulcak en son fatura toplmı kullanıcı bütçesinden çıkan miktarı yazdıracak ve kullanıcıya kalan bütçesini gösterecek
+from decimal import Decimal, InvalidOperation
+
+
+def tutar_al(mesaj):
+    while True:
+        try:
+            tutar = Decimal(input(mesaj).strip().replace(",", "."))
+            if tutar.is_finite() and tutar >= 0:
+                return tutar
+        except InvalidOperation:
+            pass
+        print("Lütfen sıfır veya pozitif bir tutar giriniz.")
+
+
 faturalar = []
-butce = float(input("Şuanki bütçenizi giriniz: "))
-for i in range(4):
-    dogalgaz = float(input("Doğalgaz faturasının tutarını giriniz: "))
-    elektrik = float(input("Elektrik faturasının tutarını giriniz: "))
-    su = float(input("Su faturasının tutarını giriniz: "))
-    internet = float(input("İnternet faturasının tutarını giriniz: "))
-    faturalar.append({"ad": "Doğalgaz","tutar": dogalgaz ,
-                      "ad": "Elektrik","tutar": elektrik ,
-                      "ad": "Su","tutar": su ,
-                      "ad": "İnternet","tutar": internet 
-                      })
-    kalan_butce = butce - (dogalgaz + elektrik + su + internet)
-    print(f"Fatura toplamı: {dogalgaz + elektrik + su + internet}")
-    print(f"Kalan bütçe: {kalan_butce}")
-    
+butce = tutar_al("Şu anki bütçenizi giriniz: ")
+for ad in ("Doğalgaz", "Elektrik", "Su", "İnternet"):
+    tutar = tutar_al(f"{ad} faturasının tutarını giriniz: ")
+    faturalar.append({"ad": ad, "tutar": tutar})
+
+toplam = sum(fatura["tutar"] for fatura in faturalar)
+kalan_butce = butce - toplam
+print(f"Fatura toplamı: {toplam:.2f} TL")
+print(f"Kalan bütçe: {kalan_butce:.2f} TL")

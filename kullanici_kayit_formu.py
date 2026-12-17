@@ -5,13 +5,16 @@ for i in range(kayit_sayisi):
     kullanici_adi=input("Kullanıcı adını giriniz: ")
     sifre=input("Şifreyi giriniz: ")
     sifre_tekrar=input("Şifreyi tekrar giriniz: ")
+    while sifre != sifre_tekrar:
+        print("Şifreler eşleşmiyor. Tekrar giriniz.")
+        sifre=input("Şifreyi giriniz: ")
+        sifre_tekrar=input("Şifreyi tekrar giriniz: ")
     mail=input("Mail adresinizi giriniz: ")
     telefon_numarasi=input("Telefon numaranızı giriniz: ")
 
     kullanici_bilgileri={
         "Kullanıcı Adı": kullanici_adi,
         "Şifre": sifre,
-        "Şifre Tekrar": sifre_tekrar,
         "Mail": mail,
         "Telefon Numarası": telefon_numarasi
     }

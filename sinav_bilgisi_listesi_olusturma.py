@@ -9,6 +9,8 @@ for i in range (sinav_sayisi):
     sinav = {
         "ders_kodu": ders_kodu,
         "ders_adi": ders_adi,
-        "sınav_tarihi": sinav_tarihi,    }
+        "sınav_tarihi": sinav_tarihi,
+        "ogrenci_sayisi": ogrenci_sayisi,
+    }
     sinavlar.append(sinav)
 print("Girilen sınavlar:", sinavlar)
